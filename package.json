@@ -1,0 +1,15 @@
+{
+  "name": "mcp-plugin-oaf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "migrate:local": "wrangler d1 migrations apply OAF_DB --local",
+    "migrate:remote": "wrangler d1 migrations apply OAF_DB --remote",
+    "deploy": "wrangler d1 migrations apply OAF_DB --remote && wrangler deploy --var PLUGIN_DEPLOYED_AT:$(node -e \"console.log(new Date().toISOString())\")"
+  },
+  "devDependencies": {
+    "wrangler": "^4.68.0"
+  }
+}
