@@ -4,14 +4,18 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/mdesenfants/mcp-plugin-oaf)
 
-## MCP Tools
+## Why It Exists (LLM Guardrail)
 
-- `oaf_upsert` — Create or replace a full JSON character sheet or world entity
-- `oaf_get` — Fetch an entity with immediate incoming/outgoing graph edges and optional version history
-- `oaf_patch` — Atomic JSONPath edits (`set`, `delete`, `inc`/`dec` with clamps, `push`/`pull`) with audit log
-- `oaf_jql` — Jira/SQL-style JSON Query Language (`AND`/`OR`/`NOT`, `CONTAINS`, `IN`, `EXISTS`, `ORDER BY`, `$.json.paths`)
-- `oaf_link` — Create or delete typed directed graph edges (`carries`, `member_of`, `located_in`, etc.)
-- `oaf_graph` — BFS neighborhood traversal, shortest path, and JQL-filtered triple pattern matching
+Ad-hoc JSON edits clobber nested sheets, miss HP clamps, and forget entity links. This plugin enforces atomic JSONPath patches, JQL queries, and versioned history.
+
+## MCP Tools & Examples
+
+- `oaf_upsert` — `{"name":"Aria","kind":"character","system":"dnd5e","sheet":{"hp":{"current":28,"max":28}}}`
+- `oaf_get` — `{"id":"aria","include_edges":true}`
+- `oaf_patch` — `{"id":"aria","ops":[{"op":"dec","path":"$.hp.current","by":8,"min":0}]}`
+- `oaf_jql` — `{"jql":"$.hp.current < 20 ORDER BY $.hp.current ASC"}`
+- `oaf_link` — `{"source_id":"aria","relation":"carries","target_id":"lantern"}`
+- `oaf_graph` — `{"mode":"shortest_path","start_id":"aria","target_id":"keep"}`
 
 ## Endpoints
 
